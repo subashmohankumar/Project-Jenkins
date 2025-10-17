@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_self">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACE Engineering College</title>
+  <meta name="description" content="Register for upcoming events at ACE Engineering College">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#1e40af",
+            secondary: "#3b82f6",
+            accent: "#f59e0b"
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+            'bounce-slow': 'bounce 2s ease-in-out infinite'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+  
+  <!-- Success Popup Modal -->
+  <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-8 max-w-md mx-4 transform transition-all duration-500 scale-95 animate-bounce-slow">
+      <div class="text-center">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-check text-green-500 text-3xl"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">Registration Successful!</h3>
+        <p class="text-gray-600 mb-6">Thank you for registering for our event. We've sent a confirmation email to your registered email address.</p>
+        <button onclick="closeSuccessModal()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-lg">
+    <nav class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+            <i class="fas fa-graduation-cap text-white text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-gray-800">ACE Engineering College</h1>
+            <p class="text-gray-600 text-sm">Excellence in Technical Education</p>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#" class="text-gray-700 hover:text-primary transition-colors">Home</a>
+          <a href="#" class="text-gray-700 hover:text-primary transition-colors">Events</a>
+          <a href="#" class="text-gray-700 hover:text-primary transition-colors">About</a>
+          <a href="#" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <div class="text-center mb-12">
+      <div class="animate-float inline-block mb-4">
+        <div class="w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center">
+          <i class="fas fa-calendar-alt text-white text-2xl"></i>
+        </div>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 animate-pulse-slow">
+        Tech Innovators Fiesta 2026 
+      </h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Join us for an exciting journey into the future of technology and innovation
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <!-- Event Details -->
+      <div class="space-y-8">
+        <div class="bg-white rounded-2xl shadow-xl p-8 transform hover:scale-105 transition-transform duration-300">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">Event Details</h2>
+          <div class="space-y-4">
+            <div class="flex items-center space-x-3">
+              <i class="fas fa-map-marker-alt text-primary text-lg"></i>
+              <div>
+                <h3 class="font-semibold text-gray-700">Venue</h3>
+                <p class="text-gray-600"> Ramayya Auditorium , ACE Engineering College</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <i class="fas fa-calendar-day text-primary text-lg"></i>
+              <div>
+                <h3 class="font-semibold text-gray-700">Date & Time</h3>
+                <p class="text-gray-600"> 2023-27 | 24 Hours </p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <i class="fas fa-users text-primary text-lg"></i>
+              <div>
+                <h3 class="font-semibold text-gray-700">Participants</h3>
+                <p class="text-gray-600">Engineering Students & Faculty Members</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">College Information</h2>
+          <div class="space-y-4">
+            <div class="flex items-center space-x-3">
+              <i class="fas fa-university text-primary text-lg"></i>
+              <div>
+                <h3 class="font-semibold text-gray-700">College Name</h3>
+                <p class="text-gray-600">ACE Engineering College</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <i class="fas fa-code-branch text-primary text-lg"></i>
+              <div>
+                <h3 class="font-semibold text-gray-700">Branches Available</h3>
+                <p class="text-gray-600">CSE, ECE, EEE, Mechanical, Civil</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <i class="fas fa-phone text-primary text-lg"></i>
+              <div>
+                <h3 class="font-semibold text-gray-700">Phone Number</h3>
+                <p class="text-gray-600">+91-8688712359</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <i class="fas fa-envelope text-primary text-lg"></i>
+              <div>
+                <h3 class="font-semibold text-gray-700">Email ID</h3>
+                <p class="text-gray-600">miketestingmohan@gmail.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <div class="bg-white rounded-2xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Event Registration</h2>
+        <form id="registrationForm" class="space-y-6">
+          <div>
+            <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+          </div>
+
+          <div>
+            <label for="branch" class="block text-sm font-medium text-gray-700 mb-2">Select Branch</label>
+            <select id="branch" name="branch" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+              <option value="">Choose your branch</option>
+              <option value="CSE">Computer Science Engineering</option>
+              <option value="ECE">Electronics and Communication Engineering</option>
+              <option value="EEE">Electrical and Electronics Engineering</option>
+              <option value="Mechanical">Mechanical Engineering</option>
+              <option value="Civil">Civil Engineering</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="year" class="block text-sm font-medium text-gray-700 mb-2">Academic Year</label>
+            <select id="year" name="year" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+              <option value="">Select year</option>
+              <option value="1">First Year</option>
+              <option value="2">Second Year</option>
+              <option value="3">Third Year</option>
+              <option value="4">Fourth Year</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="workshop" class="block text-sm font-medium text-gray-700 mb-2">Preferred Workshop</label>
+            <select id="workshop" name="workshop" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+              <option value="">Choose a workshop</option>
+              <option value="ai">Artificial Intelligence & Machine Learning</option>
+              <option value="iot">Internet of Things (IoT)</option>
+              <option value="cyber">Cyber Security</option>
+              <option value="robotics">Robotics & Automation</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+            <i class="fas fa-paper-plane mr-2"></i>
+            Register Now
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-white mt-16 py-8 text-center text-gray-400">
+    <p>&copy; 2024 ACE Engineering College. All rights reserved.</p>
+  </footer>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
